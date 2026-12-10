@@ -1,0 +1,5 @@
+--- đã ghi workspace/script.py (27 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: Lỗi khi gửi request: HTTP Error 403: Forbidden
+
+stderr: 

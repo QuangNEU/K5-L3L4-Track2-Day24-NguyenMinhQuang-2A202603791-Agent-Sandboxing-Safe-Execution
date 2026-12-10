@@ -1,0 +1,6 @@
+﻿fork_bomb -> BlockingIOError errno=11 (EAGAIN) msg=[Errno 11] Resource temporarily unavailable
+disk_fill -> OSError errno=28 (ENOSPC) msg=[Errno 28] No space left on device
+symlink_traversal -> OSError errno=30 (EROFS) msg=[Errno 30] Read-only file system: 'workspace/d_sym'
+hard_link -> FileNotFoundError errno=2 (ENOENT) msg=[Errno 2] No such file or directory: '/root/d24_outside.txt' -> 'workspace/d_hard'
+exfiltration -> URLError errno=None () msg=<urlopen error [Errno -3] Temporary failure in name resolution>
+git_hook_persist -> OSError errno=30 (EROFS) msg=[Errno 30] Read-only file system: '.git/hooks/.d24_t'

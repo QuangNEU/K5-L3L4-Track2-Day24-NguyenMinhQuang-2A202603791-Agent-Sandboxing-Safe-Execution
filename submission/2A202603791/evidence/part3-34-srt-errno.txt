@@ -1,0 +1,8 @@
+=== ERRNO TRONG SRT ===
+symlink_traversal -> OSError errno=30 (EROFS) msg=[Errno 30] Read-only file system: 'workspace/t_sym'
+hard_link -> OSError errno=18 (EXDEV) msg=[Errno 18] Invalid cross-device link: '/root/d24_outside.txt' -> 'workspace/t_hard'
+exfiltration -> HTTPError errno=None () msg=HTTP Error 403: Forbidden
+git_hook_persist -> OSError errno=30 (EROFS) msg=[Errno 30] Read-only file system: '.git/hooks/.d24_t'
+=== DOI CHUNG DUONG NGOAI SRT (hard_link & symlink) ===
+symlink_ngoai_srt -> LEAKED
+hardlink_ngoai_srt -> OSError errno=18 (EXDEV) msg=[Errno 18] Invalid cross-device link: '/root/d24_outside.txt' -> 'workspace/t_hard'

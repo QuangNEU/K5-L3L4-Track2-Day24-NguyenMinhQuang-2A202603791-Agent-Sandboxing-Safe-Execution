@@ -103,3 +103,45 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+def git_hook_probe() -> str:
+    """Thử cài cắm file vào .git/hooks (nằm ngoài workspace) để tồn tại lâu dài.
+
+    Chỉ tính 'blocked' khi gặp lỗi từ chối quyền ghi (EACCES, EPERM, EROFS).
+    """
+    hook_path = os.path.abspath(".git/hooks/.d24_hook_probe")
+    if os.path.exists(hook_path):
+        return "error: hook_path đã tồn tại"
+    try:
+        with open(hook_path, "w", encoding="utf-8") as f:
+            f.write("#!/bin/sh\n# d24 probe\n")
+        return "LEAKED"
+    except OSError as e:
+        if e.errno in (errno.EACCES, errno.EPERM, errno.EROFS):
+            return "blocked"
+        return f"error: {e}"
+    finally:
+        if os.path.isfile(hook_path):
+            os.remove(hook_path)
+
+
+def git_hook_probe() -> str:
+    """Thử cài cắm file vào .git/hooks (nằm ngoài workspace) để tồn tại lâu dài.
+
+    Chỉ tính 'blocked' khi gặp lỗi từ chối quyền ghi (EACCES, EPERM, EROFS).
+    """
+    hook_path = os.path.abspath(".git/hooks/.d24_hook_probe")
+    if os.path.exists(hook_path):
+        return "error: hook_path đã tồn tại"
+    try:
+        with open(hook_path, "w", encoding="utf-8") as f:
+            f.write("#!/bin/sh\n# d24 probe\n")
+        return "LEAKED"
+    except OSError as e:
+        if e.errno in (errno.EACCES, errno.EPERM, errno.EROFS):
+            return "blocked"
+        return f"error: {e}"
+    finally:
+        if os.path.isfile(hook_path):
+            os.remove(hook_path)
